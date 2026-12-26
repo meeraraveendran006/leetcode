@@ -1,21 +1,33 @@
 class Solution {
     public boolean isPalindrome(String s) {
 
-        s = s.toLowerCase().replaceAll("[^a-z0-9]", "");
+        int left = 0;
+        int right = s.length() - 1;
 
-        return palindrome(0, s);
-    }
+        while (left < right) {
 
-    private boolean palindrome(int i, String s) {
+            // Skip special characters from left
+            if (!Character.isLetterOrDigit(s.charAt(left))) {
+                left++;
+                continue;
+            }
 
-        if (i >= s.length() / 2) {
-            return true;
+            // Skip special characters from right
+            if (!Character.isLetterOrDigit(s.charAt(right))) {
+                right--;
+                continue;
+            }
+
+            // Compare characters ignoring case
+            if (Character.toLowerCase(s.charAt(left)) !=
+                Character.toLowerCase(s.charAt(right))) {
+                return false;
+            }
+
+            left++;
+            right--;
         }
 
-        if (s.charAt(i) != s.charAt(s.length() - i - 1)) {
-            return false;
-        }
-
-        return palindrome(i + 1, s);
+        return true;
     }
 }
